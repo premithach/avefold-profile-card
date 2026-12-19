@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Premitha Chennupati · Software Engineer</title>
+<style>
+*{box-sizing:border-box}
+body{--page:#efedf8;--card:white;--ink:#211c38;--muted:#645f78;--line:#e6e3ef;--chip:#f6f5fb;--accent:#6343cc;--sky:#9986ee;--horizon:#ffcfb4;margin:0;background:radial-gradient(ellipse at top,var(--card),transparent 80%),var(--page);color:var(--ink);font:16px 'Segoe UI',Arial,sans-serif;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px 14px}
+body.dark{color-scheme:dark;--page:#100e20;--card:#211e35;--ink:#faf8ff;--muted:#c4bfd8;--line:#413b59;--chip:#302b48;--accent:#bdaaff;--sky:#161338;--horizon:#796ac7}
+main{width:min(100%,454px);min-width:0;background:var(--card);border-radius:28px;overflow:hidden;box-shadow:0 24px 65px #25125921,0 2px 5px #25125909;text-align:center}
+header{position:relative}
+.land{display:block;width:100%}
+a,button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:14px;color:inherit;border:1px solid var(--line);font:600 15px 'Segoe UI',Arial,sans-serif;text-decoration:none;min-height:48px;cursor:pointer}
+a:hover,button:hover{transform:translateY(-2px);box-shadow:0 4px 12px #35206022}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button{position:absolute;right:16px;top:16px;background:var(--card);border:none;border-radius:50%;width:44px;min-height:44px}
+svg{width:20px;height:auto;display:block}
+.dark .day,body:not(.dark) .night{display:none}
+section{padding:0 clamp(16px,6vw,36px) 32px}
+.avatar{position:relative;margin:-48px auto 15px;width:98px;line-height:88px;border:5px solid var(--card);border-radius:50%;background:#302356;color:white;font-size:32px;font-weight:600;letter-spacing:-1px}
+h1{font-size:clamp(21px,6vw,30px);letter-spacing:-.9px;margin:0}
+p{margin:7px 0;color:var(--accent);font-weight:600;font-size:17px}
+small{display:flex;align-items:center;justify-content:center;gap:5px;color:var(--muted);font-size:14px;margin-top:10px}
+small svg{width:16px}
+h2{display:flex;align-items:center;gap:15px;font-size:11px;letter-spacing:2px;color:var(--muted);margin:26px 0 15px}
+h2:before,h2:after{content:'';height:1px;background:var(--line);flex:1}
+ul,footer{display:flex;justify-content:center;gap:10px;padding:0;flex-wrap:wrap;margin:0}
+li{display:flex;align-items:center;gap:7px;background:var(--chip);padding:9px 12px;border-radius:10px;font-size:14px;font-weight:600}
+footer{margin-top:28px}
+a{flex:1 1 145px}
+a:first-child{background:var(--accent);color:var(--card);border-color:transparent}
+@media(max-width:410px){li{padding:8px 6px;font-size:13px}ul{gap:5px}.avatar{width:82px;line-height:72px;margin-top:-38px}}
+
+button:not(#theme){position:static;width:auto;border-radius:12px;padding:0 14px;color:inherit;background:var(--chip);border:1px solid var(--line)}
+button#studio{position:absolute;top:16px;left:16px;right:auto;background:#20183cc9;color:white;border:1px solid #ffffff59;border-radius:24px;font-size:13px;backdrop-filter:blur(8px)}
+dialog{width:min(94vw,480px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:20px}
+dialog::backdrop{background:#120e29a6;backdrop-filter:blur(5px)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+dialog h2{font-size:20px;color:inherit;letter-spacing:-.5px;display:block;margin:0}
+dialog #close{font-size:24px;padding:0;width:44px}
+#preview svg{width:100%;border-radius:14px;margin:14px 0}
+dialog label{font-size:14px;font-weight:600}
+select{font:inherit;color:inherit;background:var(--chip);padding:10px;border-radius:10px;border:1px solid var(--line)}
+dialog #save{background:var(--accent);color:var(--card);flex:1}
+dialog .row:last-child{margin-top:18px}
+dialog #status{font-size:13px;color:var(--muted);margin:12px 0 0;font-weight:400}
+
+@media(prefers-reduced-motion:no-preference){
+ .land .spark{animation:shine 2.8s ease-in-out infinite alternate}
+ .land .spark:nth-child(odd){animation-delay:-2s}
+ @keyframes shine{from{opacity:.45}to{opacity:1}}
+ .land .birds{animation:drift 7s ease-in-out infinite alternate}
+ @keyframes drift{to{transform:translate(14px,-5px)}}
+}
+dialog .controls{margin-top:12px}
+dialog .controls button{font-size:13px;flex:1;padding:0 6px}
+dialog select{max-width:100%}
+button#explore{display:none}
+.dark button#explore{display:block;position:absolute;left:14px;top:auto;bottom:10px;right:auto;padding:0 10px;background:#17142bcc;color:#fff;border:1px solid #ffffff50;border-radius:24px;font-size:12px;min-height:34px}
+@media(max-width:400px){.dark button#explore{left:6px;bottom:4px;padding:0 6px;font-size:11px}button#studio{top:8px;left:8px;padding:0 10px}#theme{top:8px;right:8px}}
+@media(max-width:435px){button#studio{top:8px;left:8px;padding:0 9px;font-size:12px;gap:4px}#studio svg{width:15px}.verb{display:none}.noun{text-transform:capitalize}}
+li{padding:0}
+li button:not(#theme){padding:0 10px;font-size:14px;gap:6px}
+@media(max-width:410px){li button:not(#theme){padding:0 6px;font-size:13px;gap:4px}}
+#progress{font-size:13px;color:var(--muted);margin:12px 0 0;font-weight:400}
+li button.solved::after{content:'✓';color:var(--accent)}
+#quiz p{font-size:15px;line-height:1.5;color:inherit;margin:16px 0}
+pre{background:var(--chip);color:var(--accent);padding:14px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.6}
+#answers{display:grid;gap:8px}
+#answers button{justify-content:start;text-align:left}
+#answers button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#quiz #feedback{font-weight:400;margin-bottom:0}
+#quiz #next{margin-top:14px;color:var(--card);background:var(--accent)}
+#quiz #next[hidden]{display:none}
+
+#trail{margin:12px auto 0;background:var(--chip);border-radius:14px;padding:10px 12px}
+#trail svg{width:100%;height:46px}
+#trail p{margin:3px 0;font-size:13px}
+#trail small{margin:0;font-size:12px;color:var(--muted)}
+#trail #reward{margin:6px auto;background:var(--accent);color:var(--card)}
+#reward[hidden]{display:none!important}
+#steps{display:flex;gap:6px;margin-top:12px}
+#steps button{flex:1;padding:0;min-height:38px}
+#steps [aria-current=true]{background:var(--accent);color:var(--card)}
+#quiz #feedback{font-size:14px}
+#quiz .row{flex-wrap:nowrap}
+#quiz{max-height:92svh}
+li button.solved{border-color:var(--accent);color:var(--accent)}
+li button.solved::after{content:none}
+@media(prefers-reduced-motion:no-preference){#trail circle{transition:fill .4s}}
+
+#again[hidden],#replay[hidden],#quiz.finished :is(#question,#snippet,#answers,#steps){display:none}
+#quiz.finished{text-align:center}
+#quiz.finished #topic{font-size:18px}
+#quiz.finished #feedback{color:var(--muted)}
+#quiz.finished #next,#quiz.finished #replay{width:100%}
+#replay{margin-top:8px}
+#medal{display:none}
+.finished #medal{display:block;margin:18px auto 0;color:var(--accent);font-weight:700;font-size:22px}
+#medal svg{width:120px;margin:0 auto 12px}
+.confetti{position:fixed;pointer-events:none;z-index:10;width:7px;height:12px;border-radius:2px;top:0}
+
+#quiz #leave{width:100%;margin-top:8px}
+#leave[hidden]{display:none!important}
+#answers button.miss[aria-pressed=true]{color:#a02543;border-color:#ce4562;background:#fff0f3}
+.dark #answers button.miss[aria-pressed=true]{color:#ffd4df;background:#502338;border-color:#ff92ae}
+#quiz .burst{position:absolute;pointer-events:none;color:#ffba40;left:50%;top:50%;font-size:22px;line-height:1}
+#medal{position:relative}
+#quiz.finished #next{white-space:normal}
+
+#quiz #topic{flex:1;text-align:left;min-width:0}
+#quiz #dismiss{width:42px;min-width:42px;padding:0}
+#quiz #dismiss{font-size:21px}
+
+
+@media(max-width:365px){#quiz #topic{font-size:16px}}
+
+.stats{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--accent);padding:8px 0}
+#trail .stats{border-bottom:1px solid var(--line);margin-bottom:6px;padding-top:0}
+#clock{font-variant-numeric:tabular-nums;background:var(--chip);padding:5px 8px;border-radius:8px}
+#clock.urgent{background:#ffe6e6;color:#9b2341}
+#quiz.finished #clock,#quiz.finished #rule{display:none}
+#rule{display:block;font-size:12px;line-height:1.4;color:var(--muted);margin:0}
+#answers button:disabled{cursor:default;transform:none;box-shadow:none;opacity:1}
+#answers button.hit{background:#def8ed;color:#10533b;border-color:#42ae83}
+#answers button.hit::after{content:'✓';margin-left:auto}
+#answers button.miss::after{content:'×';margin-left:auto}
+#quiz #feedback{overflow-wrap:anywhere}
+#steps button{font-variant-numeric:tabular-nums}
+
+#quiz.results #feedback,#quiz.results #next,#quiz.results .stats,#quiz.reviewing #medal,#quiz.reviewing #summaryCard,[hidden]{display:none!important}
+#quiz.results #medal{margin:4px auto 14px;font-size:19px}
+#quiz.results #medal svg{width:82px}
+#summaryCard table{border-collapse:collapse;width:100%;font-size:14px}
+#summaryCard th,#summaryCard td{padding:10px 2px;border-bottom:1px solid var(--line);text-align:center}
+#summaryCard th:first-child{text-align:left}
+#summaryCard thead{color:var(--muted);font-size:12px}
+#summaryCard tfoot{color:var(--accent);font-weight:700}
+#quiz #recordLine{margin:10px 0;font-size:13px;color:var(--muted)}
+#report button,#quiz #returnResults{width:100%;margin-top:8px}
+#quiz #reviewAll,#quiz #returnResults{background:var(--accent);color:var(--card)}
+#reviewList{text-align:left}
+#reviewList article{padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#quiz article p{margin:7px 0;font-size:14px;font-weight:400}
+#reviewList strong{font-size:14px;color:var(--accent)}
+#reviewList pre{font-size:13px;padding:10px;margin:8px 0}
+#reviewList .incorrect strong{color:#ac3454}
+.dark #reviewList .incorrect strong{color:#ffadba}
+#showReport{margin-top:6px}
+@media(max-width:385px){#quiz{padding:14px}#summaryCard table{font-size:12px}#summaryCard thead{font-size:11px}}
+
+#built{font-size:12px;line-height:1.5;color:var(--muted);margin:16px 0 -8px}
+#quiz .retry,#practice #continue{background:var(--accent);color:var(--card)}
+#practice .row{flex-wrap:nowrap}
+#practice h2{font-size:18px}
+#practice p{font-size:15px;color:var(--ink);line-height:1.45;overflow-wrap:anywhere}
+#practice #note{font-size:13px;color:var(--muted);font-weight:400}
+#practice button{width:100%;margin-top:8px}
+#practice #exitPractice{width:42px;padding:0;margin:0;font-size:22px}
+#choices button{justify-content:flex-start;text-align:left}
+#choices button:disabled{opacity:1;transform:none;cursor:default}
+#choices button.hit{background:#def8ed;color:#10533b}
+#choices button.miss{background:#fff0f3;color:#a02543}
+#practiceClock{font-variant-numeric:tabular-nums}
+#practiceClock.urgent{background:#ffe6e6;color:#9b2341}
+
+#labToggle{min-height:36px;padding:0 14px;margin:14px auto 0;font-size:13px;border-radius:22px;color:var(--accent)}
+#labToggle[aria-expanded=true] svg{transform:rotate(180deg)}
+#lab{margin-top:12px;text-align:left;padding:12px;border:1px solid var(--line);background:var(--chip);border-radius:16px}
+#lab nav,#commands,#consoleForm,.tools{display:flex;gap:5px;flex-wrap:wrap}
+#lab button{padding:0 9px;font-size:13px;min-height:38px;background:var(--card)}
+#lab nav button{flex:1;padding:0 5px}
+#lab nav button[aria-pressed=true],#lab button.primary{color:var(--card);background:var(--accent)}
+#lab label{font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:6px;margin:10px 0}
+#lab select,#lab input{max-width:55%;min-width:0;accent-color:var(--accent)}
+#lab select{padding:8px 5px;font-size:14px}
+#lab input[type=range]{width:50%}
+#lab p{color:var(--muted);font-weight:400;font-size:13px;line-height:1.5;margin:10px 0 0}
+#terminal{border-radius:12px;background:#17152c;color:#e4e0fa;padding:12px;margin:10px 0}
+#logs{max-height:156px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 Consolas,monospace}
+#logs b,#consoleForm span{color:#74edc5}
+#consoleForm{align-items:center;border-top:1px solid #423d60;padding-top:7px;margin-top:10px}
+#consoleForm input{background:none;border:0;font:16px Consolas,monospace;color:#fff;flex:1;max-width:none}
+#consoleForm input::placeholder{color:#bcb7d6}
+#lab #run{color:#fff;background:#41337d;border:0}
+#commands button{flex:auto;font:12px Consolas,monospace}
+#commands a,#logs a{color:#bcb5ff;background:none;border:0;min-height:32px;font-size:13px}
+#lab pre{white-space:pre-wrap;font:12px/1.55 Consolas,monospace;background:var(--card);padding:10px}
+#sample{padding:16px;background:var(--card);margin:15px 4px 18px;overflow-wrap:anywhere}
+#sample b{color:var(--accent)}
+#skySample{margin-top:12px;overflow:hidden;border-radius:12px}
+#skySample svg{width:100%}
+main{border:var(--edge,0px) solid var(--accent)}
+@media(prefers-reduced-motion:no-preference){
+ .clouds{animation:floatClouds 30s ease-in-out infinite alternate}
+ @keyframes floatClouds{to{transform:translateX(44px)}}
+ .meteor{animation:shoot 9s ease-in infinite;opacity:0}
+ @keyframes shoot{0%,78%{opacity:0;transform:translate(0,0)}80%{opacity:1}89%,100%{opacity:0;transform:translate(-126px,60px)}}
+ .rain{animation:rainfall .8s linear infinite}
+ @keyframes rainfall{to{transform:translate(-6px,24px)}}
+}
+@media(max-width:365px){#lab{padding:8px}#lab nav button{font-size:12px}}
+main h2{margin-top:16px}main footer{margin-top:20px}main section{padding-bottom:24px} body{padding-block:16px}
+#flip{margin:14px 4px 0 0;min-height:36px;padding:0 13px;font-size:13px;background:var(--accent);color:var(--card);border-radius:22px}
+#flip svg,#backProfile svg{width:16px}
+#career{text-align:left;padding:0 26px 24px}
+#career .banner{position:relative;overflow:hidden;color:white;background:linear-gradient(120deg,#32285c,#6142a9);margin:0 -26px 20px;padding:23px 26px 32px}
+.banner svg{position:absolute;bottom:0;left:0;width:100%;height:38px}
+.banner b{display:block;font-size:22px;letter-spacing:-.5px}
+.banner span{display:block;font-size:13px;color:#eee8ff;margin-top:4px}
+#career h2{margin:19px 0 12px;color:var(--accent);letter-spacing:1.6px}
+#career h2:before{display:none}
+#career h3{font-size:16px;margin:0 0 5px}
+#career p{font-size:14px;color:var(--muted);font-weight:400;line-height:1.5;margin:4px 0}
+#career .tenure{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;font-size:13px;margin:7px 0}
+.tenure span{color:var(--muted)}
+#career article{border-left:3px solid var(--accent);padding-left:12px;margin:14px 0}
+#backProfile{margin-top:17px;width:100%;background:var(--accent);color:var(--card)}
+@media(max-width:370px){#career{padding:0 17px 18px}#career .banner{margin-inline:-17px;padding-inline:17px}#flip{padding:0 9px}}
+
+main footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+main footer a{min-height:44px;font-size:14px;gap:6px}
+main footer #contact{grid-column:1/-1}
+main footer #github{background:var(--ink);color:var(--card)}
+#career .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#career .actions>*{flex:1 1 145px;font-size:14px;min-height:45px;padding:0 7px;gap:6px;margin:0}
+#career #resume{background:var(--accent);color:var(--card)}
+#career #backProfile{background:var(--chip);color:var(--ink)}
+@media(max-width:370px){main footer a{font-size:13px}main footer svg{width:16px}}
+
+.profileActions{display:flex;justify-content:center;align-items:stretch;gap:8px;margin-top:14px}
+.profileActions #flip,.profileActions #labToggle{margin:0;flex:0 1 110px;min-width:0;white-space:nowrap;gap:6px;padding:0 6px}
+</style>
+<body>
+<script>
+function period(hour=new Date().getHours()){
+ return hour<6||hour>=19?'Night':hour<8?'Sunrise':hour<17?'Daylight':'Sunset';
+}
+let weather='Automatic';
+try{weather=localStorage.getItem('sky-weather')||weather}catch{}
+let choice;
+try{choice=localStorage.getItem('premitha-theme')}catch{}
+function paint(){document.body.classList.toggle('dark',choice?choice==='dark':period()==='Night')}
+paint();
+</script>
+<main><div id="profileFront">
+<header>
+<svg class="land" viewBox="0 0 454 166" aria-hidden="true">
+</svg>
+<button id="studio" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10 2Q11 11 20 12Q11 13 10 22Q9 13 0 12Q9 11 10 2M19 0Q20 5 24 5Q20 6 19 10Q18 6 14 5Q18 5 19 0"/></svg><span><span class="verb">Make </span><span class="noun">wallpaper</span></span></button>
+<button type="button" id="theme" aria-label="Dark mode" aria-pressed="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="day" d="M21 14A9 9 0 0110 3a9 9 0 1011 11Z"/><g class="night"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg>
+</button><button id="explore" title="Next star pattern" aria-live="polite"></button></header>
+<section>
+<div class="avatar" aria-hidden="true">PC</div>
+<h1>Premitha Chennupati</h1>
+<p>Software Engineer</p>
+<small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1116 0Z"/><circle cx="12" cy="10" r="3"/></svg>Bengaluru, India</small>
+<div class="profileActions"><button id="flip" aria-controls="career"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16l-5-5M20 17H4l5 5"/></svg>Flip card</button>
+<button id="labToggle" aria-expanded="false" aria-controls="lab">Explore <svg viewBox="0 0 20 20" aria-hidden="true" style="width:14px"><path d="M4 7L10 13 16 7" stroke="currentColor" fill="none" stroke-width="2"/></svg></button>
+</div><div id="lab" hidden>
+<nav aria-label="Explore profile">
+<button aria-controls="shellPanel" aria-pressed="true">Terminal</button>
+<button aria-controls="stylePanel" aria-pressed="false">CSS lab</button>
+<button aria-controls="skyPanel" aria-pressed="false">Sky</button>
+</nav>
+<div id="shellPanel">
+<div id="terminal"><div id="logs" role="log" aria-label="Profile terminal" tabindex="0">Welcome to Premitha’s profile.
+Type help or choose a command below.</div>
+<form id="consoleForm"><span aria-hidden="true">›</span><input id="command" aria-label="Profile command" placeholder="help" maxlength="80" autocapitalize="off" autocomplete="off" spellcheck="false"><button id="run">Run</button></form></div>
+<div id="commands"></div></div>
+<div id="stylePanel" hidden>
+<div id="sample"><b>Premitha Chennupati</b><br>Software Engineer</div>
+<label>Accent<select id="accentPick"><option>Violet</option><option>Ocean</option><option>Forest</option><option>Berry</option></select></label>
+<label>Heading font<select id="fontPick"><option>Sans serif</option><option>Serif</option><option>Monospace</option></select></label>
+<label>Corner radius<input type="range" id="radius" min="0" max="44" value="28"></label>
+<label>Border<input type="range" id="edge" min="0" max="5" value="0"></label>
+<label>Shadow<input type="range" id="shade" min="0" max="100" value="65"></label>
+<pre id="cssOut"></pre><div class="tools"><button id="resetStyle">Reset styles</button><button class="primary" id="applyStyle">View card</button></div>
+</div>
+<div id="skyPanel" hidden>
+<div id="skySample" aria-hidden="true"></div>
+<label>Sky mode<select id="skyMode"><option value="auto">Local time</option><option value="light">Day</option><option value="dark">Night</option></select></label>
+<label>Weather<select id="weather"><option>Automatic</option><option>Clear</option><option>Clouds</option><option>Rain</option></select></label>
+<p id="timeText"></p><p>Simulated weather. Sunrise at 6 am, daylight from 8 am, sunset at 5 pm and night from 7 pm.</p>
+</div></div>
+<h2>TECHNICAL SKILLS · QUIZ</h2>
+<ul>
+<li><button aria-haspopup="dialog"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#e54d26" d="M1 1H23L21 23 12 26 3 23Z"/><path stroke="white" fill="none" stroke-width="2.4" d="M19 6H6L7 12H17L16 18L12 19L8 18L7.7 15"/></svg>HTML</button></li>
+<li><button aria-haspopup="dialog"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#2469da" d="M1 1H23L21 23 12 26 3 23Z"/><path stroke="white" fill="none" stroke-width="2.4" d="M5 6H18L16.5 18L12 19L8 18L7.7 15M7 12H17"/></svg>CSS</button></li>
+<li><button aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="3" fill="#ffdb36"/><text x="4" y="17" font-size="12" fill="#181818">JS</text></svg>JavaScript</button></li></ul><div id="trail"><div class="stats"><span class="score"></span><span class="best"></span></div>
+<svg viewBox="0 0 312 46" aria-hidden="true">
+<path fill="var(--accent)" opacity=".09" d="M6 40L79 9 106 37 180 9 207 37 281 9 306 40Z"/>
+<path d="M7 37L31 27 55 17 79 7 108 37 132 27 156 17 180 7 209 37 233 27 257 17 281 7 305 37" fill="none" stroke="var(--muted)" stroke-dasharray="3 3"/>
+<g id="points"></g></svg>
+<p id="progress" aria-live="polite"></p><small id="goal">30s each · One try · Finish 12 to unlock Aurora</small>
+<button id="showReport" hidden>View results</button> <button id="reward" hidden>View Aurora wallpaper</button> <button id="again" hidden>Play again</button></div>
+<footer>
+<a href="https://www.linkedin.com/in/premitha/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="3" fill="currentColor"/><text x="3" y="16" font-family="Arial" font-weight="bold" font-size="16" fill="var(--accent)">in</text></svg>LinkedIn</a>
+<a id="github" href="https://github.com/premithach" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6L2 12 8 18M16 6L22 12 16 18M14 3L10 21"/></svg>GitHub</a>
+<a download="Premitha-Chennupati.vcf" id="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Save contact</a>
+</footer><div id="built">Built with HTML, CSS &amp; JavaScript</div></section></div>
+<div id="career" hidden>
+<div class="banner"><b>Premitha Chennupati</b><span>Frontend engineering · Bengaluru</span>
+<svg viewBox="0 0 454 38" preserveAspectRatio="none" aria-hidden="true"><path fill="#b6a7ff" opacity=".4" d="M0 34L95 16 153 29 251 14 297 23 370 2 454 27V38H0Z"/><path fill="var(--card)" d="M0 21L80 30 160 20 208 32 318 18 391 26 454 13V38H0Z"/></svg></div>
+<h2>EXPERIENCE</h2>
+<h3>Peoplebox.ai</h3>
+<div class="tenure">Software Engineer 1 <span>Jul 2025 – Present</span></div>
+<div class="tenure">Software Engineering Intern <span>Jan – Jun 2025</span></div>
+<p>I built 20+ reusable React components and integrated 30+ REST APIs across surveys, goals and analytics.</p>
+<h2>SELECTED PROJECTS</h2>
+<article><h3>eNPS surveys &amp; insights</h3><p>I launched an employee feedback platform in three weeks, with survey creation, benchmarking and AI summaries.</p></article>
+<article><h3>NOVA AI conversations</h3><p>I separated each chat’s state in Redux so people could switch conversations without losing messages or pending requests.</p></article>
+<h2>EDUCATION</h2>
+<h3>SRM University AP</h3>
+<p>B.Tech in Computer Science and Engineering · 2021–2025<br>GPA 8.83 / 10</p>
+<div class="actions"><a id="resume" download="Premitha-Chennupati-Resume.pdf" href="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly93d3cubGlua2VkaW4uY29tL2luL3ByZW1pdGhhLykKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyA0NDUuMjc1NiA3NjcuODg5OCA0OTEuMjc1NiA3ODIuODg5OCBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKNSAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly9naXRodWIuY29tL3ByZW1pdGhhY2gpCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0IFsgNTE5LjI3NTYgNzY3Ljg4OTggNTY1LjI3NTYgNzgyLjg4OTggXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0Fubm90cyBbIDQgMCBSIDUgMCBSIF0gL0NvbnRlbnRzIDEwIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDkgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIAogIC9UcmFucyA8PAoKPj4gL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA5IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKOCAwIG9iago8PAovQXV0aG9yIChQcmVtaXRoYSBDaGVubnVwYXRpKSAvQ3JlYXRpb25EYXRlIChEOjIwMjYxMjE5MTkxNDUxKzA1JzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMjYxMjE5MTkxNDUxKzA1JzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKFByZW1pdGhhIENoZW5udXBhdGkgfCBGcm9udGVuZCBFbmdpbmVlcikgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNiAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjEwIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDIyODYKPj4Kc3RyZWFtCkdhdTBFYkJEVyInJkRfJEM+JWpLQVdbWks9dDZpO2FKMV45O2I+PFApaTAublpxNWlPSjlJMSsrNVs1dSVyZSVcPickQTNgM0xkKG9zZSMyL2cpNmpwdUBrJEdtM1xUJCgoKy9uLGxjVkpqMTA0QChDZ0BvJCtybE5tbHFtbkM4VyQ1LyonO0A/UTRFXkcxY1AmQitGLWNsV0QmOCs9Kyk+PFBZJykkYmROKk4tLUNpMFFNay8jRzMtVkFpXmpEKm8iYSRkMWJCcTVeYjgjMy07QTBGN1MpOjFHLVphWTY+KD5KPD1YTi5eKDNyUCNbTUdkUjBObjY0NU5KNkJRdDI1TD9TMChKcyc+LUNOTk1VbUUqPnFnO2YkY0FNQ18nIjNvX0lzVm1KZz82Tk5cIjwyNyNRP1hjcXJlYV5MUUpyVz1TQz0yQTtsUChrbFdNKStCP2ZXNTBEblhTQ0xBXVgqZSEhJ2d0V0ZcOm1eVjVvb0kiZnA1dFcsLV0xZmVcPkBPOjRcL1BVbz1YbktQVWdsPlROalh1cShcZzk3YUFdUjQvcSNWTDlmU2s1NFVldS9WbmlLPDwqIkM9LyIiIlghVEw3a1hvWC0qUCVCWikuO1dVc1M9MmBMM1dfRGxCcENbYjdULlQ1RkRyPVZwPDc1IjQsPyhfQGBSaFs8Rk9GbjU0R1pWaktuOSNRaElAXj8iREtcNzpoK2hVa00pNjFXNHRgRGs2c3NLRElbQzZNZ2dAZ3FvYTo0S2t1T2AqTU5ZLD8lYkY9b3Jdc24kWURtXjNgbnReQzMjUHImOW1LW2MoJnA8O0cjJzRMbC1TK2liMjswJ2tiU0V1OVhXb2hTSnRIbzBaNmRAITgwY2c+MW1WMCZRTldaZWpOLSUxU1YrTnE0aTZaSmZgIk88S1FhZCVzM29BZnBmRTRGLShRRF5DIV1FbzM/Sy9tM3AkbUssai8hRDZrIkAyZjg8UCN1MExcWEdQcFo0a2I1T1BKZVc6aSVyKC5oXVc6VU44UVdTMFQuKTlhRWBLOE0ialAvLU5ySzcnNCZFOjNUMERVKTI9PFYiOytpXCJgRyooNnVwLD8iTFhxci4mZj02Wj1uPDRgM0s+JWo6RDUrb1UyI1hXUitMPVhRbTtqW2MzXW1pSiEyZmEtKzMtNnViRlstUTolZzcmUk5sXVA3UyFgbWMnbmcpPSFMYEZTOlI5LVZxJGs4SnMjI1VaUDBIOmFCVjZMXTAzSlMtPC85MW5wJmJRZVluNFczYEBZJiVePWl0LCtIJj5WVyZudDtdbGhqSEZyLFVsJiovZ01xcWVlOXNGcThiLWFuYFsmPmZ1cV1jZGhgWjlAUD9RYFpERi84Jm1EN2BNOSdQKSw4Ti4sSUYpJS1MRVpvQEA9SzQ/WlJdTFRtVj5RaWtyRW9OWkV0Rkk4XCVoUG1sR2xLM2VlOXRAXEw+ZCw3TWopTFY1Z0lRcUZmaSZXWG9GbVBCUCYuIz5zNSlTNDp0RjAwTSFfVG9gN0NENzFvOy8jOWFVOmNZWGldOWdLXC4wOCVaL2BQZWEkamM1UW1VXlJJZEtORT4xUTxxL0p1Q2E9aSU+L3J1RVUwSk05RC9rbVZXaztTJ2NkQTo/dTwtT2wwLykoLEBlL1dubkNePzgpWGBuWFBgKCRoaSolO15hRWpJNydxSEtqI1w7JlwxNmBqaVZDZFRtLUlhOXBYY0kmaTFJV0pEVGE8XmdRKmBHRSxVPyw+QHFWXTVPYTQkY04jVT5WPCY1JFcwKlYrNzV1SzxuMF9LTW89ViQzX1FVMzh0KkVjO0M/InInRz5qWkE1bzlBaSRxUCorZUdxT3RNWj5qPHMrQW1iW0xCZE5XNzxuUGUwVUdjKmZxT3NuIU9fXz82Mz9zWy5mSTZwXVRFTjVMJ2hxYVktXGY4bUVNWCs4MTRJTmBXKFFOcFFwTGZdY2A+VmBFMm4mRUYzMk4jc05SIUFLRHUhL00qciEnc2hdIWJZWWQoJj0qX0kqVWVFIUMuUml1MFZQT1o0PF1PVSl0QTZqY2NcInV0ZUhyNFhUbC5IJDNcJE1FPE0+N0JMOUFHIW0xPTYyLFtNPikyVVw4cSFUMkYjV1MvalRHQjglUkdsYWxnOGs7PVNXRzFmITw7UHRnXj9DO0F1QVxxKSFTK2NBZCQuXyFEKENEVnBLQWRDMGBKaiInUVNqLUNdW0lTaSdadSU7ajtYZ1lFbiNKXTU8ZFxiTms3NldWMVFYOk1GTFpIK2ZFaDwycEpTZ1hiKV1Uck9IPzdFTyInLEs+bUxgSlNrcWBMJG5UVlBkb2JuNUhoZmIvVXJpPCRfNTs/aE9ZZHNYW2QxVzxqUENLQzBUJ1BVYEFfKGY0PWwxQ1RYNGhvLHQ7MURLYlx1M2EnYG1oND89P0svZTw7YFhnWytOVV5DZVQqZXNkajBpLFIiQDdQdTY5PCEyImItU2FwRS9AOFhdXE9XW0RhX1hVTFApKzkpTFs6SFAkWWcrImstZyhCKl51RD9CVFFHaixhMGlZLEVGXVVWXFxnczJnXSJfQFklMCxDSWEvW1lOclZaIW9QI1pFczNJNltbTTpOdD1TKD90UzNjLGJzM3BWV3JFcnBhQThGa1xJKklzWkcrXy9lO1dtXDByMT5AYSx0WyVbKiNkRmo5WnFubWA4XzUwPE9Jc21qVW1Ja2YhOD1OUyduNnUtNCZVPyhUWkkiNDQ/UT1lPT5EXWRgL2ZkRHM+PCFUbEdkJGhWaFhUK2FHaSVXOj9caWZuKyxAKmtwNlRNYW5gO0hKZ1ZUPFczVl1uP1RmYWFGW2sxP0dVO3JvSk48U1ZAVklXO2VwWVMzL0VnVl4xX0ZQSk9WYDBtLFJuZGI4W1dBUFleJityQUNFJUspJ25uMTdDczc3cUVMWm9SaVBCbExZKSciJW1rR1FnKFZWVGpQbTxMMW1fTFE9IVNZXCkqV2l0RDhdPTprS0ZvbUpGKCFhaWM3YyhzKmFKNzU4SSUzTTRpOlhhOmQlcVNpNj5WIUAlbj5+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDExCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDkgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAowMDAwMDAwNTEwIDAwMDAwIG4gCjAwMDAwMDA2OTEgMDAwMDAgbiAKMDAwMDAwMDkxOSAwMDAwMCBuIAowMDAwMDAwOTg3IDAwMDAwIG4gCjAwMDAwMDEyODkgMDAwMDAgbiAKMDAwMDAwMTM0OCAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzw5MWM3YjI1YTg3NjQ5NWYxOWVkNTk2NGMyZGRkY2I4NT48OTFjN2IyNWE4NzY0OTVmMTllZDU5NjRjMmRkZGNiODU+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDggMCBSCi9Sb290IDcgMCBSCi9TaXplIDExCj4+CnN0YXJ0eHJlZgozNzI2CiUlRU9GCg=="><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download Resume</a><button id="backProfile">↶ Back to profile</button></div>
+</div></main>
+<dialog aria-labelledby="heading">
+<div class="row"><h2 id="heading">Mountain studio</h2><button id="close" aria-label="Close studio">×</button></div>
+<div id="preview" role="img" aria-label="Mountain wallpaper preview"></div>
+<div class="row"><label for="palette">Sky palette</label><select id="palette"><option>Lavender</option><option>Alpine mint</option><option>Peach glow</option><option>Midnight</option><option disabled>Aurora</option></select></div>
+<div class="row controls"><label for="pattern">Night sky</label><select id="pattern"><option>Orion</option><option>Big Dipper</option><option>Cassiopeia</option><option>Lyra</option></select></div>
+<div class="row controls"><button id="favorite">♡ Remember</button><button id="restore" disabled>Restore favorite</button></div>
+<p id="status" role="status">1920 × 1080 PNG · Your design also appears on the card.</p>
+<div class="row"><button id="shuffle">Shuffle peaks</button><button id="save">Save PNG</button></div>
+</dialog>
+<dialog id="practice" aria-labelledby="practiceTitle">
+<div class="row"><h2 id="practiceTitle">Practice</h2><button id="exitPractice" aria-label="Close practice">×</button></div>
+<p id="note">Practice only. Your original score and personal best stay the same.</p>
+<div class="stats"><span id="practiceSkill"></span><span id="practiceClock" role="timer"></span></div>
+<p id="practicePrompt"></p><pre id="practiceCode"></pre>
+<div id="choices"></div><p role="status" id="practiceFeedback"></p>
+<button id="continue" hidden>Next</button><button id="endPractice">Back to review</button>
+</dialog>
+<dialog id="quiz" aria-labelledby="topic">
+<div class="row"><h2 id="topic"></h2><button id="dismiss" aria-label="Close puzzle">×</button></div>
+<div class="stats"><span class="score"></span><span class="best"></span><span id="clock" role="timer"></span></div>
+<small id="rule">One try · +10 for correct answers. The timer keeps running if you leave.</small>
+<div id="steps" aria-label="Questions"></div><p id="question"></p><pre id="snippet"></pre><div id="answers"></div>
+<div id="medal" role="status"><svg viewBox="0 0 120 100" aria-hidden="true"><circle cx="60" cy="50" r="48" fill="currentColor" opacity=".12"/><path fill="#f5b642" d="M58 39V4L91 14 61 23V39Z"/><path fill="currentColor" d="M6 81L34 45 45 57 60 28 82 61 91 50 115 81Z"/><path fill="white" d="M49 49L60 28 73 48 61 43 57 50 54 45Z"/><path fill="#efaa29" d="M24 9l3 9 9 3-9 3-3 9-3-9-9-3 9-3ZM101 23l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></svg><span id="result"></span></div>
+<div id="report" hidden>
+<div id="summaryCard"><table aria-label="Results by skill"><thead><tr><th>Skill</th><th>Score</th><th>Correct</th><th>Wrong</th><th>Timed<br>out</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
+<p id="recordLine"></p><button id="reviewAll">Review all 12 answers</button><button id="prize">View Aurora wallpaper</button></div>
+<div id="reviewPanel" hidden><button id="returnResults">Back to results</button><button class="retry"></button><div id="reviewList"></div><button class="retry"></button><button id="backBottom">Back to results</button></div>
+</div><p id="feedback" role="status"></p><button id="next" hidden>Next puzzle</button><button id="leave" hidden>Close</button><button id="replay" hidden>Play again</button>
+</dialog>
+<script>
+const $=selector=>document.querySelector(selector);
+const studio=$('#heading').closest('dialog'), palette=$('#palette'), landscape=$('.land');
+const palettes=[
+ ['#9986ee','#ffcfb4','#ad89cd','#7963b3','#504286','#302356'],
+ ['#54b8be','#ffefb6','#87b9ae','#398991','#23616b','#123c49'],
+ ['#ea839b','#ffdf97','#ed9580','#c55c63','#843e59','#472748'],
+ ['#101237','#9470c9','#7459a4','#4f458a','#353066','#191734']
+];
+let seed=1, custom=false;
+
+const pattern=$('#pattern');
+const charts=[
+ [[204,20],[245,15],[230,39],[224,42],[218,45],[201,65],[247,63]],
+ [[199,20],[215,23],[225,34],[239,39],[247,57],[267,52],[266,33]],
+ [[199,27],[214,54],[226,24],[244,42],[257,13]],
+ [[211,17],[225,28],[240,21],[258,49],[242,58]]
+];
+const lines=['M204 20L218 45 224 42 230 39 245 15M218 45L201 65M230 39L247 63','M199 20L215 23 225 34 239 39 247 57 267 52 266 33 239 39','M199 27L214 54 226 24 244 42 257 13','M211 17L225 28 240 21 258 49 242 58 225 28 211 17 240 21'];
+palettes.push(['#041a46','#329c98','#356088','#243a67','#182854','#0b1531']);
+const nightColors=[
+ ['#0d1038','#8861bf','#6753a2','#493985','#332867','#191637'],
+ ['#021b38','#288988','#216073','#15485f','#12354a','#071c31'],
+ ['#211436','#bf6283','#854373','#5e305e','#41244e','#24162e'],
+ ['#030620','#414894','#373779','#29295e','#1e1c49','#100e2b']
+];
+nightColors.push(palettes[4]);
+function render(){
+ const dark=document.body.classList.contains('dark');
+ const n=pattern.selectedIndex;
+ $('#explore').textContent='✧ '+pattern.value+' ›';
+ $('#explore').setAttribute('aria-label',pattern.value+' · Show next star pattern');
+ $('#status').textContent='1920 × 1080 PNG · Choosing a star pattern switches to night.';
+
+ let state=seed;
+ const random=()=> (state=state*16807%2147483647)/2147483647;
+ const phase=choice?(dark?'Night':'Daylight'):period();
+ const colors=(dark?nightColors:palettes)[palette.selectedIndex].slice();
+ if(!custom&&phase==='Sunrise')colors.splice(0,2,'#837eda','#ffde9e');
+ if(!custom&&phase==='Sunset')colors.splice(0,2,'#9e599c','#ff9969');
+ const sunY=phase==='Daylight'?38:65;
+ const ridge=(y,amplitude,step)=>{
+   let d='M0 '+y;
+   for(let x=step;x<454+step;x+=step)
+     d+=' L'+x+' '+(y-amplitude*random()+18*Math.sin(Math.PI*x/454)).toFixed(1);
+   return d+' V200 H0Z';
+ };
+ const moon=303+random()*22;
+ let stars='';
+ for(let i=0;i<85;i++)stars+='<circle cx="'+random()*454+'" cy="'+(random()*130-55)+'" r="'+(.25+random()*.7)+'" fill="white" opacity=".75"/>';
+ landscape.innerHTML=`
+ <defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="${colors[0]}"/><stop offset=".84" stop-color="${colors[1]}"/></linearGradient>
+ <path id="pine" d="M0 0l-5 15h2l-5 10h3l-6 12H11L5 25H8L3 15H5Z"/>
+ </defs>
+ <path fill="url(#sky)" d="M0 -56H454V140H0Z"/>
+
+ ${palette.selectedIndex===4?'<defs><linearGradient id="ribbon" x2="0" y2="1"><stop stop-color="#a787ff" stop-opacity="0"/><stop offset=".7" stop-color="#55ffda" stop-opacity=".65"/><stop offset="1" stop-color="#caff94" stop-opacity="0"/></linearGradient></defs><path fill="url(#ribbon)" d="M0 -55H454V6Q360 -20 265 44T100 42T0 87Z"/><path fill="url(#ribbon)" opacity=".75" d="M0 -49H454V52Q395 16 305 65T116 67T0 100Z"/>':''}
+ ${dark?`
+ ${stars}
+ <path d="${lines[n]}" fill="none" stroke="#badaff" stroke-width="1.1" opacity=".8"/>
+ ${charts[n].map(([x,y])=>'<g class="spark" transform="translate('+x+' '+y+')"><circle r="5" fill="#d7edff" opacity=".17"/><path fill="white" d="M0 -5Q0 0 4 0Q0 0 0 5Q0 0 -4 0Q0 0 0 -5"/><circle r="1.6" fill="white"/></g>').join('')}
+ <g transform="translate(${moon} 37)" fill="#fff6d6">
+ <circle r="43" opacity=".06"/><circle r="33" opacity=".08"/>
+ <path class="crescent" d="M-5 -24A25 25 0 1 0 24 7A23 23 0 0 1 -5 -24Z"/>
+ </g>`:`
+ <g fill="#fff1bd"><circle cx="${moon}" cy="${sunY}" r="56" opacity=".15"/><circle cx="${moon}" cy="${sunY}" r="41" opacity=".25"/><circle class="sun" cx="${moon}" cy="${sunY}" r="28"/></g>
+ <g class="birds" fill="none" stroke="#483459" stroke-width="1.9" stroke-linecap="round"><path d="M202 34q6 -1 11 5q3 -7 10 -8M228 23q5 0 8 4q3 -5 8 -5M239 47q4 -1 8 3q2 -5 7 -6"/></g>`}
+ <path fill="${colors[2]}"/ d="${ridge(90,47,34)}"/>
+ <path fill="${colors[3]}" d="${ridge(106,39,46)}"/>
+ <path fill="${colors[4]}" d="${ridge(122,30,57)}"/>
+ <g fill="${colors[5]}"><path d="M0 110Q150 135 222 166Q380 128 454 109V201H0"/><g id="trees"></g></g>`;
+for(let i=0;i<52;i++){
+ const tree=document.createElementNS('http://www.w3.org/2000/svg','use');
+ const x=i*9, scale=.45+random()*.9;
+ tree.setAttribute('href','#pine');
+ tree.setAttribute('transform','translate('+x+' '+(119+Math.min(x,454-x)*.25-36*scale)+') scale('+scale+')');
+ document.querySelector('#trees').append(tree);
+}
+
+ const copy=landscape.cloneNode(true);
+ copy.setAttribute('viewBox','0 -55 454 255.375');
+ copy.innerHTML=copy.innerHTML.replaceAll('sky','previewSky').replaceAll('ribbon','previewRibbon').replaceAll('pine','previewPine').replace('id="trees"','');
+ $('#preview').replaceChildren(copy);
+ decorateSky(phase);
+}
+$('#studio').onclick=()=>studio.showModal();
+$('#close').onclick=()=>studio.close();
+palette.onchange=()=>{custom=true;render()};
+$('#shuffle').onclick=()=>{seed+=7919;render()};
+$('#save').onclick=async()=>{
+ const svg=$('#preview svg').cloneNode(true);
+ svg.setAttribute('width',1920);
+ svg.setAttribute('height',1080);
+ const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}));
+ try{
+   const img=new Image();
+   img.src=url;
+   await img.decode();
+   const canvas=document.createElement('canvas');
+   canvas.width=1920;canvas.height=1080;
+   canvas.getContext('2d').drawImage(img,0,0);
+   const link=document.createElement('a');
+   link.download='Mountain-'+seed+'.png';
+   link.href=canvas.toDataURL();
+   link.click();
+   $('#status').textContent='Download requested · 1920 × 1080 PNG';
+ }catch{
+   $('#status').textContent='Could not export the image. Please try again in Chrome.';
+ }finally{URL.revokeObjectURL(url)}
+};
+const toggle=document.querySelector('#theme');
+function refresh(){
+ paint();
+ if(typeof styleCard==='function')styleCard();
+ if(!custom)palette.selectedIndex=document.body.classList.contains("dark")?3:0;render()
+ toggle.setAttribute('aria-pressed',document.body.classList.contains('dark'));
+}
+refresh();
+
+toggle.onclick=()=>{
+ choice=document.body.classList.contains('dark')?'light':'dark';
+ refresh();
+ try{localStorage.setItem('premitha-theme',choice)}catch{}
+};
+
+$('#explore').onclick=()=>{pattern.selectedIndex=(pattern.selectedIndex+1)%charts.length;render()};
+pattern.onchange=()=>{if(!document.body.classList.contains('dark'))toggle.click();else render()};
+let favorite;
+try{favorite=JSON.parse(localStorage.getItem('premitha-scene'))}catch{}
+$('#restore').disabled=!favorite;
+$('#favorite').onclick=()=>{
+ favorite={seed,palette:palette.selectedIndex,pattern:pattern.selectedIndex,theme:document.body.classList.contains('dark')?'dark':'light'};
+ $('#restore').disabled=false;
+ try{
+   localStorage.setItem('premitha-scene',JSON.stringify(favorite));
+   $('#status').textContent='♥ Favorite saved in this browser. Remember again to replace it.';
+ }catch{$('#status').textContent='Favorite saved until you close or reload the page.'}
+};
+$('#restore').onclick=()=>{
+ seed=favorite.seed;custom=true;palette.selectedIndex=favorite.palette;
+ pattern.selectedIndex=favorite.pattern;choice=favorite.theme;refresh();
+ try{localStorage.setItem('premitha-theme',choice)}catch{}
+ $('#status').textContent='Favorite restored.';
+};
+function q(prompt,code,options,correct,why){return {prompt,code,options,correct,why}}
+const routes=[
+ [
+ q('Which element makes this text a link to the trail map?', '… Trail map …', ['<button>Trail map</button>','<a href="map.html">Trail map</a>','<span>Trail map</span>'],1,'An anchor with an href creates a link to the specified destination.'),
+ q('Which attribute provides a text alternative for this photo?', '<img src="peak.jpg" …>', ['alt="Snow on a mountain peak"','title="Mountain"','id="peak"'],0,'The alt attribute describes the image for people who cannot see it.'),
+ q('What should replace the blank to connect this label to its input?', '<label for="…">Trail name</label>\n<input id="route" name="trail">',['trail','name','route'],2,'The label’s for value must match the input’s id. Clicking the label then focuses the input.'),
+ q('Which button type lets a click handler preview the form without submitting or resetting it?', '<form>\n  <button type="…">Preview</button>\n</form>', ['submit','button','reset'],1,'The button type has no default form action. A click handler can open a preview without submitting or clearing the form.')
+ ],
+ [
+ q('Which selector styles every element with the class peak?', '<div class="peak">Summit</div>', ['#peak','peak','.peak'],2,'A dot selects a class. A hash selects an ID, and a bare name selects an element type.'),
+ q('How much horizontal space separates adjacent trail badges?', '.badges {\n  display: flex;\n  gap: 8px 16px;\n}\n/* Single row, no margins */',['8px','16px','24px'],1,'The first gap value sets the row gap. The second sets the column gap between badges in the row.'),
+ q('What is the card’s total width, including padding and borders?', '.card {\n  box-sizing: border-box;\n  width: 280px;\n  padding: 12px;\n  border: 2px solid;\n}', ['280px','304px','308px'],0,'With border-box, the declared width already includes the padding and borders.'),
+ q('At a viewport width of 480px, what is the title’s font size?', '.title { font-size: 24px; }\n@media (max-width: 480px) {\n  .title { font-size: 18px; }\n}', ['24px','18px','16px'],1,'The maximum width is inclusive. At 480px both rules apply and the later declaration wins.')
+ ],
+ [
+ q('Which peaks remain after filtering?', 'const peaks = [900, 1200, 1800];\npeaks.filter(h => h > 1200)', ['[1200, 1800]','[1800]','[900]'],1,'The strict greater-than comparison excludes 1200. Only 1800 is higher.'),
+ q('What does map return?', 'const trail = [2, 4, 6];\ntrail.map(km => km / 2)', ['[1, 2, 3]','[2, 4, 6]','6'],0,'Map creates a new array with each distance divided by two.'),
+ q('How many unique stars remain?', "const stars = ['A','B','A','C'];\nnew Set(stars).size", ['2','4','3'],2,'A Set stores each distinct value once, leaving A, B and C.'),
+ q('What order appears in the console?', "console.log('Dawn');\nPromise.resolve().then(() =>\n  console.log('Noon'));\nconsole.log('Dusk');",['Dawn, Noon, Dusk','Dawn, Dusk, Noon','Noon, Dawn, Dusk'],1,'The promise callback runs as a microtask after both synchronous logs.')
+ ]
+];
+const badges=[...document.querySelectorAll('li button')], names=['HTML','CSS','JavaScript'];
+
+let round={answers:{},deadlines:{}},best=0,current=-1;
+try{
+ const saved=JSON.parse(localStorage.getItem('summit-web-timed-v1'));
+ if(saved?.answers && saved?.deadlines)round=saved;
+ best=Number(localStorage.getItem('summit-web-best'))||0;
+}catch{}
+const solved=new Set(Object.keys(round.answers).map(Number));
+function persist(){
+ try{localStorage.setItem('summit-web-timed-v1',JSON.stringify(round))}catch{}
+}
+function correctAt(i){return round.answers[i]===routes[Math.floor(i/4)][i%4].correct}
+function score(){return [...solved].filter(correctAt).length*10}
+let earned=solved.size===12 || favorite?.palette===4;
+try{earned ||= localStorage.getItem('aurora-earned')==='yes'}catch{}
+
+const original=routes.map(group=>group.slice());
+let order=original.map(group=>group.map((_,id)=>({id,answers:[0,1,2]})));
+function applyOrder(){
+ order.forEach((group,skill)=>{
+   routes[skill]=group.map(({id,answers})=>{
+     const src=original[skill][id];
+     return {...src,options:answers.map(i=>src.options[i]),correct:answers.indexOf(src.correct)};
+   });
+ });
+}
+try{
+ const prior=JSON.parse(localStorage.getItem('summit-web-order'));
+ if(prior?.length===3 && prior.every(g=>g.map(p=>p.id).sort().join()==='0,1,2,3' &&
+   g.every(p=>p.answers.slice().sort().join()==='0,1,2'))){order=prior;applyOrder()}
+}catch{}
+function shuffle(items){
+ const copy=items.slice();
+ for(let i=copy.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [copy[i],copy[j]]=[copy[j],copy[i]];
+ }
+ if(copy.every((v,i)=>v===items[i]))copy.push(copy.shift());
+ return copy;
+}
+function shuffleRound(){
+ order=order.map(group=>shuffle(group).map(p=>({id:p.id,answers:shuffle(p.answers)})));
+ applyOrder();
+ try{localStorage.setItem('summit-web-order',JSON.stringify(order))}catch{}
+}
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+$('#leave').onclick=()=>$('#quiz').close();
+function starBurst(){
+ for(let i=0;i<16;i++){
+   const star=document.createElement('span');
+   star.className='burst';
+   star.setAttribute('aria-hidden','true');
+   star.textContent='✦';
+   $('#medal').append(star);
+   const angle=i*Math.PI/8, r=i%2?74:100;
+   const shift='translate('+Math.cos(angle)*r+'px,'+(Math.sin(angle)*r*.7-16)+'px)';
+   star.animate([{transform:'translate(-8px,-18px) scale(.2)',opacity:0},{opacity:1,offset:.35},{transform:shift+' rotate(110deg)',opacity:0}],{duration:1150,delay:i*25,fill:'both',easing:'ease-out'}).onfinish=()=>star.remove();
+ }
+}
+
+function clearConfetti(){
+ document.querySelectorAll('.burst').forEach(piece=>piece.remove());
+
+ document.querySelectorAll('.confetti').forEach(piece=>piece.remove());
+}
+function celebrate(skill,final){
+ const points=routes[skill].filter((_,j)=>correctAt(skill*4+j)).length*10;
+ $('#result').textContent=final?score()+' / 120 · Aurora unlocked!':names[skill]+' · '+points+' / 40 points';
+ $('#leave').hidden=final;
+
+ $('#quiz').classList.add('finished');
+ $('#topic').textContent=final?'All summits reached!':'Skill complete!';
+ $('#replay').hidden=!final;
+ if(final)showResults();else $('#next').focus();
+ $('#quiz').scrollTop=0;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ $('#medal svg').animate([{transform:'scale(.5) rotate(-12deg)'},{transform:'scale(1.14)'},{transform:'scale(1)'}],{duration:620,easing:'ease-out'});
+ if(!final){starBurst();return}
+ for(let i=0;i<70;i++){
+   const piece=document.createElement('span');
+   piece.className='confetti';
+   piece.setAttribute('aria-hidden','true');
+   piece.style.background=['#a78bfa','#ffba40','#49d6ba','#f579ab','#689fff'][i%5];
+   piece.style.left=Math.random()*100+'vw';
+   $('#quiz').append(piece);
+   const drift=Math.random()*150-75;
+   piece.animate([{transform:'translateY(-20px)'},{transform:'translate('+drift+'px,105vh) rotate('+ (360+Math.random()*720)+'deg)'}],{duration:1700+Math.random()*1400,delay:Math.random()*650,fill:'both'}).onfinish=()=>piece.remove();
+ }
+}
+$('#quiz').addEventListener('close',()=>{if(!$('#quiz').open)clearConfetti()});
+function playAgain(){
+ clearConfetti();
+ solved.clear();
+ round={answers:{},deadlines:{}};persist();
+ shuffleRound();
+
+ updateTrail();
+ openPuzzle(0);
+}
+$('#again').onclick=$('#replay').onclick=playAgain;
+function updateTrail(){
+ const total=score();
+ if(total>best){
+   best=total;
+   try{localStorage.setItem('summit-web-best',String(best))}catch{}
+ }
+ document.querySelectorAll('.score').forEach(el=>el.textContent='Score '+total+'/120');
+ document.querySelectorAll('.best').forEach(el=>el.textContent='Best '+best);
+
+ const points=$('#points');
+ points.replaceChildren();
+ for(let i=0;i<12;i++){
+   const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+   dot.setAttribute('cx',7+101*Math.floor(i/4)+24*(i%4));
+   dot.setAttribute('cy',37-10*(i%4));
+   dot.setAttribute('r',i%4===3?6:4.5);
+   dot.setAttribute('fill',solved.has(i)?(correctAt(i)?'var(--accent)':'#ec9369'):'var(--card)');
+   dot.setAttribute('stroke',solved.has(i)?'var(--accent)':'var(--muted)');
+   points.append(dot);
+ }
+ badges.forEach((b,i)=>{
+   const count=routes[i].filter((_,j)=>solved.has(i*4+j)).length;
+   b.classList.toggle('solved',count===4);
+   b.setAttribute('aria-label',names[i]+', '+count+' of 4 completed');
+ });
+ const done=solved.size===12;
+ $('#progress').textContent=done?'All three summits reached!':solved.size?'Summit trail · '+solved.size+' / 12 completed':'Pick a skill to start the summit trail';
+ $('#goal').hidden=done;
+ $('#goal').style.display=done?'none':'flex';
+ $('#reward').hidden=!done;
+ $('#showReport').hidden=!done;
+ $('#again').hidden=!done;
+ if(done){
+   earned=true;
+   try{localStorage.setItem('aurora-earned','yes')}catch{}
+ }
+ palette.options[4].disabled=!earned;
+ if(earned)$('#goal').textContent='Aurora unlocked · Reach all three summits again';
+}
+function reward(){
+ $('#quiz').close();
+ choice='dark';custom=true;palette.selectedIndex=4;refresh();
+ try{localStorage.setItem('premitha-theme',choice)}catch{}
+ studio.showModal();
+ $('#status').textContent='Aurora unlocked! Save your wallpaper or try another skyline.';
+}
+$('#reward').onclick=reward;
+updateTrail();
+
+
+function showResults(){
+ if(solved.size!==12)return;
+ const modal=$('#quiz');
+ current=-1;
+ modal.classList.add('finished','results');
+ modal.classList.remove('reviewing');
+ $('#topic').textContent='Final results';
+ $('#result').textContent=score()+' / 120 · Aurora unlocked!';
+ $('#report').hidden=$('#replay').hidden=false;
+ $('#reviewPanel').hidden=$('#leave').hidden=true;
+ const body=$('#summaryCard tbody'),foot=$('#summaryCard tfoot');
+ body.replaceChildren();foot.replaceChildren();
+ function addRow(target,label,ids){
+   const correct=ids.filter(correctAt).length;
+   const expired=ids.filter(i=>round.answers[i]===-1).length;
+   const row=target.insertRow();
+   const title=document.createElement('th');
+   title.scope='row';title.textContent=label;row.append(title);
+   for(const v of [correct*10+'/'+ids.length*10,correct,ids.length-correct-expired,expired])row.insertCell().textContent=v;
+ }
+ names.forEach((name,i)=>addRow(body,name,[0,1,2,3].map(n=>i*4+n)));
+ addRow(foot,'Total',[...solved]);
+ $('#recordLine').textContent='Personal best · '+best+' / 120';
+ if(!modal.open)modal.showModal();
+ $('#reviewAll').focus({preventScroll:true});
+ modal.scrollTop=0;
+}
+$('#showReport').onclick=$('#returnResults').onclick=$('#backBottom').onclick=showResults;
+$('#prize').onclick=reward;
+$('#reviewAll').onclick=()=>{
+ clearConfetti();
+ $('#quiz').classList.add('reviewing');
+ $('#topic').textContent='Answer review';
+ $('#reviewPanel').hidden=false;
+ const missed=routes.flat().map((_,i)=>i).filter(i=>!correctAt(i));
+ document.querySelectorAll('.retry').forEach(b=>{
+   b.hidden=!missed.length;
+   b.textContent='Retry '+missed.length+' missed question'+(missed.length===1?'':'s');
+   b.onclick=()=>startPractice(missed);
+ });
+ const list=$('#reviewList');
+ list.replaceChildren();
+ routes.forEach((group,skill)=>group.forEach((q,j)=>{
+   const i=skill*4+j,pick=round.answers[i],correct=correctAt(i);
+   const item=document.createElement('article');
+   function line(tag,text){
+     const el=document.createElement(tag);el.textContent=text;item.append(el);
+   }
+   if(!correct)item.className='incorrect';
+   line('strong',names[skill]+' · '+(j+1)+'/4 · '+(correct?'Correct · +10':pick===-1?'Timed out · 0':'Wrong · 0'));
+   line('p',q.prompt);line('pre',q.code);
+   line('p','Your answer: '+(pick===-1?'No answer':q.options[pick]));
+   if(!correct)line('p','Correct answer: '+q.options[q.correct]);
+   line('p',q.why);
+   list.append(item);
+ }));
+ $('#returnResults').focus();
+ $('#quiz').scrollTop=0;
+};
+
+const practice=$('#practice');
+let practiceTimer;
+practice.addEventListener('close',()=>clearInterval(practiceTimer));
+$('#exitPractice').onclick=$('#endPractice').onclick=()=>practice.close();
+function startPractice(ids){
+ if(!ids.length)return;
+ let position=0,hits=0;
+ const next=$('#continue'),clock=$('#practiceClock'),choices=$('#choices');
+ practice.showModal();
+ function draw(){
+   clearInterval(practiceTimer);
+   const id=ids[position],skill=Math.floor(id/4),q=routes[skill][id%4];
+   $('#practiceTitle').textContent='Practice · '+(position+1)+' / '+ids.length;
+   $('#practiceSkill').textContent=names[skill]+' · '+(round.answers[id]===-1?'Timed out':'Wrong');
+   $('#practicePrompt').textContent=q.prompt;
+   $('#practiceCode').hidden=false;
+   $('#practiceCode').textContent=q.code;
+   $('#practiceFeedback').textContent='';
+   next.hidden=true;
+   let locked=false;
+   const deadline=Date.now()+30000;
+   function finish(pick){
+     if(locked || !practice.open)return;
+     locked=true;
+     clearInterval(practiceTimer);
+     if(Date.now()>=deadline)pick=-1;
+     const right=pick===q.correct;
+     if(right)hits++;
+     [...choices.children].forEach((button,i)=>{
+       button.disabled=true;
+       if(i===q.correct){button.className='hit';button.textContent+=' ✓'}
+       else if(i===pick){button.className='miss';button.textContent+=' ×'}
+     });
+     clock.textContent=pick===-1?'0s':'Locked';
+     $('#practiceFeedback').textContent=(right?'Correct! ':pick===-1?'Time’s up. ':'Incorrect. ')+(!right?'Answer: '+q.options[q.correct]+'. ':'')+q.why;
+     next.hidden=false;
+     next.textContent=position+1===ids.length?'Finish practice':'Next missed question';
+     next.onclick=()=>{position++;if(position<ids.length)draw();else summary()};
+     next.focus();
+   }
+   choices.replaceChildren(...q.options.map((option,i)=>{
+     const b=document.createElement('button');
+     b.textContent=option;b.onclick=()=>finish(i);return b;
+   }));
+   function countdown(){
+     const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+     clock.textContent=left+'s';clock.classList.toggle('urgent',left<=5);
+     if(!left)finish(-1);
+   }
+   countdown();practiceTimer=setInterval(countdown,200);
+   choices.firstElementChild.focus();practice.scrollTop=0;
+ }
+ function summary(){
+   $('#practiceTitle').textContent='Practice complete';
+   $('#practiceSkill').textContent=hits+' / '+ids.length+' correct in practice';
+   clock.textContent='';clock.classList.remove('urgent');
+   $('#practicePrompt').textContent='Original score '+score()+'/120 · Personal best '+best+'/120';
+   $('#practiceCode').hidden=true;
+   $('#practiceFeedback').textContent='';
+   choices.replaceChildren();
+   next.textContent='Practice the same set again';
+   next.onclick=()=>{position=0;hits=0;draw()};
+   next.focus();practice.scrollTop=0;
+ }
+ draw();
+}
+function markSteps(skill){
+ [...$('#steps').children].forEach((b,j)=>{
+   const id=skill*4+j;
+   b.textContent=(j+1)+(solved.has(id)?correctAt(id)?' ✓':' ×':'');
+ });
+}
+function showClock(i){
+ const left=Math.max(0,Math.ceil((round.deadlines[i]-Date.now())/1000));
+ const clock=$('#clock');
+ clock.textContent=solved.has(i)?round.answers[i]===-1?'0s':'Locked':left+'s';
+ clock.classList.toggle('urgent',!solved.has(i)&&left<=5);
+}
+function record(i,answer){
+ if(solved.has(i))return;
+ round.answers[i]=answer;
+ delete round.deadlines[i];
+ solved.add(i);
+ persist();updateTrail();
+}
+function review(index,fresh){
+ const skill=Math.floor(index/4),puzzle=routes[skill][index%4];
+ const picked=round.answers[index],right=correctAt(index);
+ const buttons=[...$('#answers').children];
+ buttons.forEach((button,j)=>{
+   button.disabled=true;
+   button.setAttribute('aria-pressed',j===picked);
+   button.classList.toggle('hit',j===puzzle.correct);
+   button.classList.toggle('miss',j===picked&&!right);
+ });
+ markSteps(skill);showClock(index);
+ $('#feedback').textContent=(right?'Correct! +10. ':(picked===-1?'Time’s up. ':'Incorrect. ')+'0 points. Answer: '+puzzle.options[puzzle.correct]+'. ')+puzzle.why;
+ const remaining=[1,2,3].map(n=>skill*4+(index+n)%4).find(i=>!solved.has(i));
+ const final=solved.size===12;
+ let next=remaining;
+ if(next===undefined&&!final){
+   next=(skill*4+4)%12;
+   while(solved.has(next))next=(next+1)%12;
+ }
+ const advance=$('#next');
+ advance.hidden=false;
+ advance.textContent=final?'View results':remaining===undefined?'Next puzzle · '+names[Math.floor(next/4)]:'Next question';
+ advance.onclick=final?showResults:()=>openPuzzle(next);
+ if(!fresh)return;
+ if(!right&&!reduceMotion.matches){
+   (buttons[picked]||$('#feedback')).animate([0,-5,5,-4,3,0].map(x=>({transform:'translateX('+x+'px)'})),{duration:340});
+ }
+ if(remaining===undefined){
+
+   celebrate(skill,final);
+ }else{
+
+   advance.focus({preventScroll:true});
+   advance.scrollIntoView({block:'nearest'});
+ }
+}
+function tick(){
+ let changed=false;
+ for(const key of Object.keys(round.deadlines)){
+   const i=Number(key);
+   if(Date.now()>=round.deadlines[i]){
+     record(i,-1);
+     changed=true;
+     if(current===i&&$('#quiz').open)review(i,true);
+     else if(solved.size===12&&$('#quiz').open)showResults();
+   }
+ }
+ if(current>=0&&$('#quiz').open){
+   if(changed)markSteps(Math.floor(current/4));
+   if(!solved.has(current))showClock(current);
+   else if(changed&&!$('#quiz').classList.contains('finished'))review(current,false);
+ }
+}
+tick();
+setInterval(tick,200);
+$('#quiz').addEventListener('close',()=>{if(!$('#quiz').open)current=-1});
+function openPuzzle(index){
+ current=index;
+ $('#quiz').classList.remove('finished','results','reviewing');
+ $('#report').hidden=true;
+ $('#replay').hidden=$('#leave').hidden=$('#next').hidden=true;
+ clearConfetti();
+ const skill=Math.floor(index/4),step=index%4,puzzle=routes[skill][step];
+ $('#topic').textContent=names[skill]+' · '+(step+1)+' / 4';
+ $('#steps').replaceChildren(...routes[skill].map((_,j)=>{
+   const b=document.createElement('button');
+   b.setAttribute('aria-current',j===step);
+   b.onclick=()=>openPuzzle(skill*4+j);
+   return b;
+ }));
+ markSteps(skill);
+ $('#question').textContent=puzzle.prompt;
+ $('#snippet').textContent=puzzle.code;
+ $('#feedback').textContent='';
+ $('#answers').replaceChildren(...puzzle.options.map((label,i)=>{
+   const answer=document.createElement('button');
+   answer.textContent=label;
+   answer.onclick=()=>{
+     if(solved.has(index)||current!==index)return;
+     record(index,Date.now()>=round.deadlines[index]?-1:i);
+     review(index,true);
+   };
+   return answer;
+ }));
+ if(!$('#quiz').open)$('#quiz').showModal();
+ if(solved.has(index)){
+   review(index,false);
+   $('#next').focus();
+ }else{
+   round.deadlines[index]??=Date.now()+30000;
+   persist();showClock(index);
+   $('#answers button').focus();
+   tick();
+ }
+ $('#quiz').scrollTop=0;
+}
+badges.forEach((button,index)=>button.onclick=()=>openPuzzle(index*4+Math.max(0,routes[index].findIndex((_,j)=>!solved.has(index*4+j)))));
+$('#dismiss').onclick=()=>$('#quiz').close();
+const card=['BEGIN:VCARD','VERSION:3.0','N:Chennupati;Premitha;;;','FN:Premitha Chennupati','TITLE:Software Engineer','ADR;TYPE=WORK:;;;Bengaluru;;;India','URL:'+document.querySelector('footer a').href,'END:VCARD',''].join('\r\n');
+document.querySelector('#contact').href='data:text/vcard;charset=utf-8,'+encodeURIComponent(card);
+
+function decorateSky(phase){
+ const night=phase==='Night',now=new Date();
+ const condition=weather==='Automatic'?(night?'Clear':'Clouds'):weather;
+ let art='';
+ if(condition!=='Clear'){
+   art+='<g class="clouds" fill="'+(night?'#a6a9eb':'#ffffff')+'" opacity="'+(night?.21:.47)+'">';
+   for(const [x,y,k] of [[-20,39,1],[87,64,.72],[352,14,.54],[154,11,.38]]){
+     art+='<path transform="translate('+x+' '+y+') scale('+k+')" d="M0 0Q5 -10 19 -9C28 -36 59 -26 63 -12Q87 -14 94 0Z"/>';
+   }
+   art+='</g>';
+ }
+ if(night&&condition!=='Rain')art+='<g class="meteor"><path d="M385 1L346 20" stroke="#fff" stroke-width="1.2"/><circle cx="346" cy="20" r="1.8" fill="white"/></g>';
+ landscape.querySelector('defs + path').insertAdjacentHTML('afterend',art);
+ if(condition==='Rain'){
+   let drops='';
+   for(let x=0;x<480;x+=14){
+     for(let y=-24;y<166;y+=24)drops+='M'+(x-y/4)+' '+(y+(x*13%23))+'l-1.6 6.4';
+   }
+   landscape.insertAdjacentHTML('beforeend','<path class="rain" fill="none" stroke="#e7f5ff" opacity=".45" d="'+drops+'"/>');
+ }
+ const preview=landscape.cloneNode(true);
+ preview.innerHTML=preview.innerHTML.replaceAll('sky','sampleSky').replaceAll('pine','samplePine').replaceAll('ribbon','sampleRibbon').replace('id="trees"','');
+ $('#skySample').replaceChildren(preview);
+ $('#skyMode').value=choice||'auto';
+ $('#weather').value=weather;
+ $('#timeText').textContent=now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' · '+phase+' · '+condition;
+}
+function switchPanel(panel){
+ document.querySelectorAll('#lab nav button').forEach(b=>{
+   const id=b.getAttribute('aria-controls');
+   b.setAttribute('aria-pressed',id===panel);
+   document.getElementById(id).hidden=id!==panel;
+ });
+}
+function expandLab(open){
+ $('#lab').hidden=!open;
+ $('#labToggle').setAttribute('aria-expanded',open);
+ if(open)$('#lab').scrollIntoView({block:'nearest'});
+}
+$('#labToggle').onclick=()=>expandLab($('#lab').hidden);
+document.querySelectorAll('#lab nav button').forEach(b=>b.onclick=()=>switchPanel(b.getAttribute('aria-controls')));
+$('#applyStyle').onclick=()=>{expandLab(false);$('#labToggle').focus();$('main').scrollIntoView({block:'start'})};
+$('#skyMode').onchange=e=>{
+ choice=e.target.value==='auto'?null:e.target.value;
+ custom=false;
+ try{if(choice)localStorage.setItem('premitha-theme',choice);else localStorage.removeItem('premitha-theme')}catch{}
+ refresh();
+};
+$('#weather').onchange=e=>{
+ weather=e.target.value;
+ try{localStorage.setItem('sky-weather',weather)}catch{}
+ render();
+};
+let lastMinute=Math.floor(Date.now()/60000);
+function updateTime(){
+ const minute=Math.floor(Date.now()/60000);
+ if(minute!==lastMinute){
+   lastMinute=minute;
+   refresh();
+ }
+}
+setInterval(updateTime,10000);
+document.addEventListener('visibilitychange',updateTime);
+const styleInputs=[...document.querySelectorAll('#stylePanel input,#stylePanel select')];
+function styleCard(){
+ const main=$('main'),sample=$('#sample');
+ const color=[['#6343cc','#bdaaff'],['#005da9','#7dccff'],['#087053','#73e6bc'],['#a22f67','#ffabce']][$('#accentPick').selectedIndex][+document.body.classList.contains('dark')];
+ const font=['"Segoe UI", Arial, sans-serif','Georgia, serif','Consolas, monospace'][$('#fontPick').selectedIndex];
+ const radius=$('#radius').value+'px',edge=$('#edge').value+'px',blur=+$('#shade').value;
+ const shadow=blur?'0 '+Math.round(blur*.37)+'px '+blur+'px #25125921, 0 2px 5px #25125909':'none';
+ main.style.setProperty('--accent',color);
+ main.style.setProperty('--edge',edge);
+ main.style.borderRadius=radius;
+ main.style.boxShadow=shadow;
+ $('h1').style.fontFamily=font;
+ $('h1').style.overflowWrap='anywhere';
+ sample.style.cssText='border:'+edge+' solid var(--accent);border-radius:'+radius+';box-shadow:'+shadow+';font-family:'+font;
+ $('#cssOut').textContent='main {\n  --accent: '+color+';\n  border: '+edge+' solid var(--accent);\n  border-radius: '+radius+';\n  box-shadow: '+shadow+';\n}\nh1 { font-family: '+font+'; }';
+}
+styleInputs.forEach(el=>el.oninput=styleCard);
+$('#resetStyle').onclick=()=>{
+ styleInputs.forEach(el=>{if(el.tagName==='SELECT')el.selectedIndex=0;else el.value=el.defaultValue});
+ styleCard();
+};
+styleCard();
+const responses={
+ about:'Premitha Chennupati · Software Engineer based in Bengaluru, India.',
+ skills:'HTML for structure, CSS for layout and animation, and JavaScript for the quiz, timer and interactive scenery.',
+ projects:'Summit Trail — 12 timed coding questions with review and practice.\nMountain Studio — generate a landscape and export a full HD wallpaper.',
+ contact:'Find me on LinkedIn or GitHub, or save my contact card.',
+ help:'Commands: about, skills, projects, contact, score, sky, css, clear. Use ↑ and ↓ for history.',
+ score:()=>score()+' / 120 · Best '+best+' / 120 · '+solved.size+' of 12 completed'
+};
+const historyList=[];
+let historyPosition=0;
+function executeCommand(value){
+ const cmd=value.trim().toLowerCase();
+ if(!cmd)return;
+ historyList.push(cmd);historyPosition=historyList.length;
+ const logs=$('#logs');
+ $('#command').value='';
+ if(cmd==='clear'){logs.replaceChildren();return}
+ if(cmd==='css'||cmd==='sky'){switchPanel(cmd==='css'?'stylePanel':'skyPanel');$('#lab nav [aria-pressed=true]').focus();return}
+ const row=document.createElement('div'),prompt=document.createElement('b');
+ prompt.textContent='› '+cmd;
+ const result=Object.hasOwn(responses,cmd)?responses[cmd]:'Unknown command. Type help to see the list.';
+ row.append(prompt,'\n'+(typeof result==='function'?result():result));
+ if(cmd==='contact'){
+   for(const a of document.querySelectorAll('footer a')){
+     const link=a.cloneNode(false);link.removeAttribute('id');link.textContent=a.textContent.trim();row.append(' ',link);
+   }
+ }
+ logs.append(row);logs.scrollTop=logs.scrollHeight;
+}
+$('#consoleForm').onsubmit=e=>{e.preventDefault();executeCommand($('#command').value)};
+$('#command').onkeydown=e=>{
+ if(!['ArrowUp','ArrowDown'].includes(e.key))return;
+ e.preventDefault();
+ historyPosition=Math.max(0,Math.min(historyList.length,historyPosition+(e.key==='ArrowUp'?-1:1)));
+ e.target.value=historyList[historyPosition]||'';
+};
+for(const cmd of ['about','skills','projects','contact','clear']){
+ const b=document.createElement('button');b.textContent=cmd;b.onclick=()=>executeCommand(cmd);$('#commands').append(b);
+}
+
+let turning=false;
+async function flipCard(back){
+ if(turning)return;
+ turning=true;
+ const cardView=$('main'),sign=back?1:-1;
+ const animate=!reduceMotion.matches && typeof cardView.animate==='function';
+ const pose=deg=>'perspective(1250px) rotateY('+deg*sign+'deg)';
+ try{
+   if(animate)await cardView.animate([{transform:pose(0)},{transform:pose(90)}],{duration:260,easing:'ease-in'}).finished;
+   $('#profileFront').hidden=back;
+   $('#career').hidden=!back;
+   const focusTo=back?$('#backProfile'):$('#flip');
+   focusTo.focus({preventScroll:true});
+   if(back)cardView.scrollIntoView({block:'start'});
+   else focusTo.scrollIntoView({block:'nearest'});
+   if(animate)await cardView.animate([{transform:pose(-90)},{transform:pose(0)}],{duration:280,easing:'ease-out'}).finished;
+ }finally{turning=false}
+}
+$('#flip').onclick=()=>flipCard(true);
+$('#backProfile').onclick=()=>flipCard(false);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('#career').hidden)flipCard(false);
+});
+</script>
+</body></html>
+
+
+
+
