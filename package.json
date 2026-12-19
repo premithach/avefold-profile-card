@@ -1,0 +1,14 @@
+{
+  "name": "avefold-profile-card",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --outfile=assets/app.js --target=es2020",
+    "test": "node --test",
+    "format": "prettier --write index.html src tests package.json"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "prettier": "3.10.3"
+  }
+}

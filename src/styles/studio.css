@@ -1,0 +1,172 @@
+button:not(#theme) {
+  position: static;
+  width: auto;
+  border-radius: 12px;
+  padding: 0 14px;
+  color: inherit;
+  background: var(--chip);
+  border: 1px solid var(--line);
+}
+button#studio {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: auto;
+  background: #20183cc9;
+  color: white;
+  border: 1px solid #ffffff59;
+  border-radius: 24px;
+  font-size: 13px;
+  backdrop-filter: blur(8px);
+}
+dialog {
+  width: min(94vw, 480px);
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 20px;
+}
+dialog::backdrop {
+  background: #120e29a6;
+  backdrop-filter: blur(5px);
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+dialog h2 {
+  font-size: 20px;
+  color: inherit;
+  letter-spacing: -0.5px;
+  display: block;
+  margin: 0;
+}
+dialog #close {
+  font-size: 24px;
+  padding: 0;
+  width: 44px;
+}
+#preview svg {
+  width: 100%;
+  border-radius: 14px;
+  margin: 14px 0;
+}
+dialog label {
+  font-size: 14px;
+  font-weight: 600;
+}
+select {
+  font: inherit;
+  color: inherit;
+  background: var(--chip);
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+dialog #save {
+  background: var(--accent);
+  color: var(--card);
+  flex: 1;
+}
+dialog .row:last-child {
+  margin-top: 18px;
+}
+dialog #status {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 12px 0 0;
+  font-weight: 400;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .land .spark {
+    animation: shine 2.8s ease-in-out infinite alternate;
+  }
+  .land .spark:nth-child(odd) {
+    animation-delay: -2s;
+  }
+  @keyframes shine {
+    from {
+      opacity: 0.45;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .land .birds {
+    animation: drift 7s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    to {
+      transform: translate(14px, -5px);
+    }
+  }
+}
+dialog .controls {
+  margin-top: 12px;
+}
+dialog .controls button {
+  font-size: 13px;
+  flex: 1;
+  padding: 0 6px;
+}
+dialog select {
+  max-width: 100%;
+}
+button#explore {
+  display: none;
+}
+.dark button#explore {
+  display: block;
+  position: absolute;
+  left: 14px;
+  top: auto;
+  bottom: 10px;
+  right: auto;
+  padding: 0 10px;
+  background: #17142bcc;
+  color: #fff;
+  border: 1px solid #ffffff50;
+  border-radius: 24px;
+  font-size: 12px;
+  min-height: 34px;
+}
+@media (max-width: 400px) {
+  .dark button#explore {
+    left: 6px;
+    bottom: 4px;
+    padding: 0 6px;
+    font-size: 11px;
+  }
+  button#studio {
+    top: 8px;
+    left: 8px;
+    padding: 0 10px;
+  }
+  #theme {
+    top: 8px;
+    right: 8px;
+  }
+}
+@media (max-width: 435px) {
+  button#studio {
+    top: 8px;
+    left: 8px;
+    padding: 0 9px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  #studio svg {
+    width: 15px;
+  }
+  .verb {
+    display: none;
+  }
+  .noun {
+    text-transform: capitalize;
+  }
+}

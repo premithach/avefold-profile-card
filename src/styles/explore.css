@@ -1,0 +1,206 @@
+#labToggle {
+  min-height: 36px;
+  padding: 0 14px;
+  margin: 14px auto 0;
+  font-size: 13px;
+  border-radius: 22px;
+  color: var(--accent);
+}
+#labToggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+#lab {
+  margin-top: 12px;
+  text-align: left;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--chip);
+  border-radius: 16px;
+}
+#lab nav,
+#commands,
+#consoleForm,
+.tools {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+#lab button {
+  padding: 0 9px;
+  font-size: 13px;
+  min-height: 38px;
+  background: var(--card);
+}
+#lab nav button {
+  flex: 1;
+  padding: 0 5px;
+}
+#lab nav button[aria-pressed="true"],
+#lab button.primary {
+  color: var(--card);
+  background: var(--accent);
+}
+#lab label {
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 10px 0;
+}
+#lab select,
+#lab input {
+  max-width: 55%;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+#lab select {
+  padding: 8px 5px;
+  font-size: 14px;
+}
+#lab input[type="range"] {
+  width: 50%;
+}
+#lab p {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 10px 0 0;
+}
+#terminal {
+  border-radius: 12px;
+  background: #17152c;
+  color: #e4e0fa;
+  padding: 12px;
+  margin: 10px 0;
+}
+#logs {
+  max-height: 156px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    13px/1.55 Consolas,
+    monospace;
+}
+#logs b,
+#consoleForm span {
+  color: #74edc5;
+}
+#consoleForm {
+  align-items: center;
+  border-top: 1px solid #423d60;
+  padding-top: 7px;
+  margin-top: 10px;
+}
+#consoleForm input {
+  background: none;
+  border: 0;
+  font:
+    16px Consolas,
+    monospace;
+  color: #fff;
+  flex: 1;
+  max-width: none;
+}
+#consoleForm input::placeholder {
+  color: #bcb7d6;
+}
+#lab #run {
+  color: #fff;
+  background: #41337d;
+  border: 0;
+}
+#commands button {
+  flex: auto;
+  font:
+    12px Consolas,
+    monospace;
+}
+#commands a,
+#logs a {
+  color: #bcb5ff;
+  background: none;
+  border: 0;
+  min-height: 32px;
+  font-size: 13px;
+}
+#lab pre {
+  white-space: pre-wrap;
+  font:
+    12px/1.55 Consolas,
+    monospace;
+  background: var(--card);
+  padding: 10px;
+}
+#sample {
+  padding: 16px;
+  background: var(--card);
+  margin: 15px 4px 18px;
+  overflow-wrap: anywhere;
+}
+#sample b {
+  color: var(--accent);
+}
+#skySample {
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+#skySample svg {
+  width: 100%;
+}
+main {
+  border: var(--edge, 0px) solid var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .clouds {
+    animation: floatClouds 30s ease-in-out infinite alternate;
+  }
+  @keyframes floatClouds {
+    to {
+      transform: translateX(44px);
+    }
+  }
+  .meteor {
+    animation: shoot 9s ease-in infinite;
+    opacity: 0;
+  }
+  @keyframes shoot {
+    0%,
+    78% {
+      opacity: 0;
+      transform: translate(0, 0);
+    }
+    80% {
+      opacity: 1;
+    }
+    89%,
+    100% {
+      opacity: 0;
+      transform: translate(-126px, 60px);
+    }
+  }
+  .rain {
+    animation: rainfall 0.8s linear infinite;
+  }
+  @keyframes rainfall {
+    to {
+      transform: translate(-6px, 24px);
+    }
+  }
+}
+@media (max-width: 365px) {
+  #lab {
+    padding: 8px;
+  }
+  #lab nav button {
+    font-size: 12px;
+  }
+}
+
+#labToggle svg {
+  width: 14px;
+}

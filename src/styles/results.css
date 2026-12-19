@@ -1,0 +1,157 @@
+#quiz.results #feedback,
+#quiz.results #next,
+#quiz.results .stats,
+#quiz.reviewing #medal,
+#quiz.reviewing #summaryCard,
+[hidden] {
+  display: none !important;
+}
+#quiz.results #medal {
+  margin: 4px auto 14px;
+  font-size: 19px;
+}
+#quiz.results #medal svg {
+  width: 82px;
+}
+#summaryCard table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+#summaryCard th,
+#summaryCard td {
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+#summaryCard th:first-child {
+  text-align: left;
+}
+#summaryCard thead {
+  color: var(--muted);
+  font-size: 12px;
+}
+#summaryCard tfoot {
+  color: var(--accent);
+  font-weight: 700;
+}
+#quiz #recordLine {
+  margin: 10px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+#report button,
+#quiz #returnResults {
+  width: 100%;
+  margin-top: 8px;
+}
+#quiz #reviewAll,
+#quiz #returnResults {
+  background: var(--accent);
+  color: var(--card);
+}
+#reviewList {
+  text-align: left;
+}
+#reviewList article {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+#quiz article p {
+  margin: 7px 0;
+  font-size: 14px;
+  font-weight: 400;
+}
+#reviewList strong {
+  font-size: 14px;
+  color: var(--accent);
+}
+#reviewList pre {
+  font-size: 13px;
+  padding: 10px;
+  margin: 8px 0;
+}
+#reviewList .incorrect strong {
+  color: #ac3454;
+}
+.dark #reviewList .incorrect strong {
+  color: #ffadba;
+}
+#showReport {
+  margin-top: 6px;
+}
+@media (max-width: 385px) {
+  #quiz {
+    padding: 14px;
+  }
+  #summaryCard table {
+    font-size: 12px;
+  }
+  #summaryCard thead {
+    font-size: 11px;
+  }
+}
+
+#built {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 16px 0 -8px;
+}
+#quiz .retry,
+#practice #continue {
+  background: var(--accent);
+  color: var(--card);
+}
+#practice .row {
+  flex-wrap: nowrap;
+}
+#practice h2 {
+  font-size: 18px;
+}
+#practice p {
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#practice #note {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 400;
+}
+#practice button {
+  width: 100%;
+  margin-top: 8px;
+}
+#practice #exitPractice {
+  width: 42px;
+  padding: 0;
+  margin: 0;
+  font-size: 22px;
+}
+#choices button {
+  justify-content: flex-start;
+  text-align: left;
+}
+#choices button:disabled {
+  opacity: 1;
+  transform: none;
+  cursor: default;
+}
+#choices button.hit {
+  background: #def8ed;
+  color: #10533b;
+}
+#choices button.miss {
+  background: #fff0f3;
+  color: #a02543;
+}
+#practiceClock {
+  font-variant-numeric: tabular-nums;
+}
+#practiceClock.urgent {
+  background: #ffe6e6;
+  color: #9b2341;
+}
